@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: databasebackup-controller
+  namespace: demo
+
+spec:
+  replicas: 1
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app: databasebackup-controller
+
+  template:
+    metadata:
+      labels:
+        app: databasebackup-controller
+
+    spec:
+      serviceAccountName: databasebackup-controller-sa
+      automountServiceAccountToken: true
+
+      containers:
+        - name: databasebackup-controller
+          image: guildly-identity-backup-controller:lab5
+          imagePullPolicy: IfNotPresent
